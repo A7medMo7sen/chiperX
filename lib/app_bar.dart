@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'theme.dart';
-
 class BuildAppBar extends StatelessWidget {
   const BuildAppBar({super.key});
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -79,3 +77,4 @@ class BuildAppBar extends StatelessWidget {
     );
   }
 }
+
