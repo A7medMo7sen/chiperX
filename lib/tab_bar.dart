@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'theme.dart';
+part of 'app_bar.dart';
 class BuildTabBar extends StatefulWidget {
   const BuildTabBar({super.key});
 

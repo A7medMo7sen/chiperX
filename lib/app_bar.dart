@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'theme.dart';
+part 'tab_bar.dart';
 class BuildAppBar extends StatelessWidget {
   const BuildAppBar({super.key});
   @override
