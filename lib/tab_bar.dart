@@ -14,8 +14,6 @@ class _BuildTabBarState extends State<BuildTabBar>
   final decodeCtrl = TextEditingController();
   String encodeOut = '';
   String decodeOut = '';
- 
-
 
   @override
   void initState() {
@@ -26,7 +24,7 @@ class _BuildTabBarState extends State<BuildTabBar>
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.fromLTRB(20, 0, 20, 0),
+      margin: EdgeInsets.fromLTRB(20, 0, 20, 16),
       decoration: BoxDecoration(
         color: surface,
         borderRadius: BorderRadius.circular(15),
@@ -54,8 +52,6 @@ class _BuildTabBarState extends State<BuildTabBar>
               Tab(text: 'decode'),
             ],
           ),
-          
-            
         ],
       ),
     );
@@ -67,21 +63,24 @@ class TabBuilder extends StatelessWidget {
     super.key,
     required this.encodeCtrl,
     required this.onChangedd,
-    required this.hint
+    required this.hint,
+    required this.isEncode,
   });
 
   final TextEditingController encodeCtrl;
-  final ValueChanged <String> onChangedd;
+  final ValueChanged<String> onChangedd;
   final String hint;
+  final bool isEncode;
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+        padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Plain Text',
+              '✏️  Plain Text',
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
@@ -89,6 +88,7 @@ class TabBuilder extends StatelessWidget {
                 color: textSub,
               ),
             ),
+            SizedBox(height: 8),
             Container(
               decoration: BoxDecoration(
                 color: surface,
@@ -106,16 +106,52 @@ class TabBuilder extends StatelessWidget {
                   letterSpacing: 0.3,
                 ),
                 decoration: InputDecoration(
-                  hintText:hint,
+                  hintText: hint,
                   contentPadding: EdgeInsets.all(16),
                   hintStyle: const TextStyle(
                     color: Color.fromRGBO(58, 58, 90, 1),
                     fontSize: 14,
-                    
                   ),
                   border: InputBorder.none,
                 ),
               ),
+            ),
+            SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    height: 1,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: [Colors.transparent, border]),
+                    ),
+                  ),
+                ),
+                Container(
+                  margin: EdgeInsets.all(12),
+                  padding: EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: card,
+                    border: Border.all(color: border)
+                  ),
+                  child: Icon(
+                    isEncode
+                        ? Icons.arrow_downward_sharp
+                        : Icons.arrow_upward_sharp,
+                        size: 16,
+                        color: purple,
+                  ),
+                ),
+                Expanded(
+                  child: Container(
+                    height: 1,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: [border, Colors.transparent]),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'data.dart';
 import 'app_bar.dart';
 
-
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -17,7 +16,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   String encodeOut = '';
   String decodeOut = '';
 
-   void onEncodeChanged(String val) {
+  void onEncodeChanged(String val) {
     setState(() => encodeOut = encode(val));
   }
 
@@ -34,8 +33,15 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         child: Column(
           children: [
             BuildAppBar(),
-                BuildTabBar(),
-            Expanded(child: TabBuilder(encodeCtrl: encodeCtrl,onChangedd:onEncodeChanged,hint: 'Type anything to encode',),),
+            BuildTabBar(),
+            Expanded(
+              child: TabBuilder(
+                encodeCtrl: encodeCtrl,
+                onChangedd: onEncodeChanged,
+                hint: 'Type anything',
+                isEncode: false,
+              ),
+            ),
           ],
         ),
       ),
