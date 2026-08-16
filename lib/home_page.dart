@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'data.dart';
 import 'app_bar.dart';
 
@@ -16,13 +17,16 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   String encodeOut = '';
   String decodeOut = '';
 
+
+
   void onEncodeChanged(String val) {
     setState(() => encodeOut = encode(val));
   }
 
-void onDecodeChanged(String val) {
+  void onDecodeChanged(String val) {
     setState(() => decodeOut = decode(val));
   }
+
   @override
   void initState() {
     super.initState();
@@ -44,7 +48,7 @@ void onDecodeChanged(String val) {
         child: Column(
           children: [
             BuildAppBar(),
-            BuildTabBar(controller: tab,),
+            BuildTabBar(controller: tab),
             Expanded(
               child: TabBarView(
                 controller: tab,
@@ -52,20 +56,22 @@ void onDecodeChanged(String val) {
                   TabBuilder(
                     ctrl: encodeCtrl,
                     onChangedd: onEncodeChanged,
-                    inputHint: 'Enter somthing to encode...',
-                    outputHint: 'encoded result appear here',
-                    isEncode: true,
+                    inputHint: 'Type somthing to encode...',
+                    outputHint: 'Encoded result appears here...',
                     inputLabel: 'Plain Text',
+                    outputLabel: 'Cipher Text',
                     output: encodeOut,
+                    isEncode: true,
                   ),
                   TabBuilder(
                     ctrl: decodeCtrl,
                     onChangedd: onDecodeChanged,
-                    inputHint: 'paste runes to decode',
-                    outputHint: 'Decoded result appear here',
-                    isEncode: false,
+                    inputHint: 'paste runes to decode...',
+                    outputHint: 'Decoded result appears here...',
                     inputLabel: 'Cipher Text',
+                    outputLabel: 'Plain Text',
                     output: decodeOut,
+                    isEncode: false,
                   ),
                 ],
               ),

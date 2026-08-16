@@ -1,8 +1,13 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'theme.dart';
 part 'tab_bar.dart';
+
 class BuildAppBar extends StatelessWidget {
   const BuildAppBar({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -21,7 +26,7 @@ class BuildAppBar extends StatelessWidget {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: purple,
+                    color: const Color.fromARGB(160, 124, 58, 237),
                     blurRadius: 16,
                     offset: const Offset(0, 4),
                   ),
@@ -78,4 +83,3 @@ class BuildAppBar extends StatelessWidget {
     );
   }
 }
-
