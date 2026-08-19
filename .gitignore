@@ -242,13 +242,3 @@ google-services.json
 *.env
 *.env.*
 !.env.example
-*ios
-*.vscode
-*android
-*idea
-*linux
-*macos
-*web
-*windows
-*mainnn.dart
-*.txt
