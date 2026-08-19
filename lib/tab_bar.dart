@@ -89,7 +89,7 @@ class _TabBuilderState extends State<TabBuilder> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(15),
         ),
-        duration: const Duration(seconds: 3),
+        duration: const Duration(seconds: 1),
         content: ClipRRect(
           borderRadius: BorderRadius.circular(15),
           child: BackdropFilter(
@@ -338,10 +338,81 @@ class CopyButton extends StatelessWidget {
 }
 
 class ShowMap extends StatelessWidget {
-  const ShowMap({super.key});
+  const ShowMap({super.key, required this.text, required this.cipher});
+  final String text;
+  final Map<String, String> cipher;
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: EdgeInsetsGeometry.fromLTRB(20, 16, 20, 16),
+          child: Row(
+            children: [
+              Text('ᛃ', style: TextStyle(fontSize: 24, color: purple)),
+              SizedBox(width: 10),
+              Text(
+                text,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: textPri,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const Divider(color: border, height: 1),
+        Flexible(
+          child: GridView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.all(15),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4,
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
+              childAspectRatio: 1.4,
+            ),
+            itemCount: cipher.length,
+            itemBuilder: (ctx, i) {
+              final entry = cipher.entries.elementAt(i);
+              return Container(
+                decoration: BoxDecoration(
+                  color: surface,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: border),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      entry.key,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: purple,
+                      ),
+                    ),
+                    Text('→', style: TextStyle(fontSize: 10, color: textSub)),
+                    Text(
+                      entry.value,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: cyan,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 16),
+      ],
+    );
   }
 }

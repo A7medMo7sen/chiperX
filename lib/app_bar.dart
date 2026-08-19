@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:chiper/data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'theme.dart';
@@ -10,6 +11,39 @@ class BuildAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    void showTable() {
+      showModalBottomSheet(
+        context: context,
+        backgroundColor: card,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        builder: (ctx) => SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                margin: EdgeInsets.only(top: 12),
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: border,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const ShowMap(
+                text: 'English Runic Cipher Map',
+                cipher: cipherMapEn,
+              ),
+              const ShowMap(
+                text: 'Arabic Runic Cipher Map',
+                cipher: cipherMapAr,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return SizedBox(
       child: Padding(
         padding: const EdgeInsets.all(15.0),
@@ -70,7 +104,7 @@ class BuildAppBar extends StatelessWidget {
             ),
             const Spacer(),
             IconButton(
-              onPressed: () {},
+              onPressed: () => showTable(),
               icon: const Text(
                 'ᛃ',
                 style: TextStyle(fontSize: 22, color: textSub),

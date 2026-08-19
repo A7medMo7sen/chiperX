@@ -1,4 +1,4 @@
-const Map<String, String> cipherMap = {
+const Map<String, String> cipherMapEn = {
   'A': 'ᛒ',
   'B': '𐌰',
   'C': 'ᚠ',
@@ -25,6 +25,8 @@ const Map<String, String> cipherMap = {
   'X': 'ᚥ',
   'Y': 'ᛚ',
   'Z': 'ᚱ',
+};
+const Map<String, String> cipherMapAr = {
   'ا': 'ꘐ',
   'ب': 'ꘑ',
   'ت': 'ꘒ',
@@ -55,14 +57,18 @@ const Map<String, String> cipherMap = {
   'ي': 'ꘫ',
 };
 
-final Map<String, String> reverseCipher = {
-  for (final i in cipherMap.entries) i.value: i.key,
+final Map<String, String> reverseCipherEn = {
+  for (final i in cipherMapEn.entries) i.value: i.key,
+};
+
+final Map<String, String> reverseCipherAr = {
+  for (final i in cipherMapAr.entries) i.value: i.key,
 };
 String encode(String text) {
   return text
       .toUpperCase()
       .split('')
-      .map((char) => cipherMap[char] ?? char)
+      .map((char) => cipherMapEn[char] ?? cipherMapAr[char] ?? char)
       .join();
 }
 
@@ -70,6 +76,6 @@ String decode(String text) {
   return text
       .toUpperCase()
       .split('')
-      .map((char) => reverseCipher[char] ?? char)
+      .map((char) => reverseCipherEn[char] ?? reverseCipherAr[char] ?? char)
       .join();
 }
